@@ -11,6 +11,7 @@ type HtmlAttributes<T extends HtmlTag = 'div'> = Partial<
 >;
 
 declare global {
+  const L: { env: { sessionid: string; scriptname: string } };
   const fs: {
     exec(
       command: string,

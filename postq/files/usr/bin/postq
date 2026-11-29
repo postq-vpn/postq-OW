@@ -82,6 +82,8 @@ check_required_file "$POSTQ_LIB/support.sh"
 . "$POSTQ_LIB/failover.sh"
 . "$POSTQ_LIB/filterpreview.sh"
 . "$POSTQ_LIB/support.sh"
+. "$POSTQ_LIB/diagnostics.sh"
+. "$POSTQ_LIB/diagnostics_checks.sh"
 . "$POSTQ_LIB/naive.sh"
 . "$POSTQ_LIB/corecaps.sh"
 . "$POSTQ_LIB/autoupdate.sh"
@@ -9562,6 +9564,9 @@ fetch_feed_list)
     ;;
 preview_subscription_filter)
     preview_subscription_filter "${2:-}" "${3:-}"
+    ;;
+diagnostics_start | diagnostics_status | diagnostics_cancel | diagnostics_delete)
+    diagnostics_dispatch "$@"
     ;;
 support_report)
     support_report

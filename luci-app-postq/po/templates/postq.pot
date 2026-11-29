@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: POSTQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 09:06+0300\n"
-"PO-Revision-Date: 2026-11-24 09:06+0300\n"
+"POT-Creation-Date: 2026-11-29 15:46+0300\n"
+"PO-Revision-Date: 2026-11-29 15:46+0300\n"
 "Last-Translator: PostqVPN <postq.space>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: \n"
@@ -52,6 +52,10 @@ msgstr ""
 msgid "✘ Stopped"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:77
+msgid "A collection is already running or a result is in use."
+msgstr ""
+
 #: src/postq/tabs/dashboard/initController.ts:796
 msgid "A dead server was left"
 msgstr ""
@@ -82,6 +86,11 @@ msgstr ""
 
 #: src/postq/tabs/dashboard/initController.ts:530
 msgid "Active Connections"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:51
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:58
+msgid "Active outbound"
 msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:653
@@ -122,6 +131,10 @@ msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:279
 msgid "Apply"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:68
+msgid "Archive creation failed"
 msgstr ""
 
 #: src/validators/validateProxyUrlList.ts:39
@@ -182,11 +195,16 @@ msgstr ""
 msgid "Browser is using FakeIP correctly"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:151
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:391
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:377
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:405
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:100
 msgid "Cancel"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:206
+msgid "Cancelling diagnostics…"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/checks/runDnsCheck.ts:27
@@ -281,7 +299,7 @@ msgstr ""
 msgid "Clear subscription cache"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:340
+#: src/postq/tabs/diagnostic/initController.ts:341
 msgid "Clearing subscription cache and re-downloading… this may take a minute"
 msgstr ""
 
@@ -294,6 +312,14 @@ msgstr ""
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/control.js:188
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/snapshots.js:74
 msgid "Close"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:67
+msgid "Collection cancelled"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:65
+msgid "Collection finished"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/partials/renderSupportReport.ts:90
@@ -350,8 +376,18 @@ msgstr ""
 msgid "Could not check for updates: %s"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:184
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:188
+msgid "Could not read connection diagnostics."
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:84
 msgid "Could not save the home LAN IPv6 settings."
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:203
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:212
+msgid "Could not update connection diagnostics."
 msgstr ""
 
 #: src/postq/tabs/dashboard/partials/renderWidget.ts:22
@@ -375,6 +411,10 @@ msgstr ""
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:658
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:667
 msgid "Delete"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:162
+msgid "Delete result"
 msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:663
@@ -414,6 +454,11 @@ msgstr ""
 
 #: src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:81
 msgid "Disable autostart"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:52
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:59
+msgid "DNS"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/checks/runDnsCheck.ts:88
@@ -462,6 +507,10 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:156
+msgid "Download report"
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:1352
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:1355
 msgid "Download the log for support"
@@ -503,13 +552,17 @@ msgstr ""
 msgid "Expires"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:20
+msgid "Extended connection diagnostics"
+msgstr ""
+
 #: src/postq/tabs/manager/cards.ts:315
 msgid "Extended core with all features (~105 MB)"
 msgstr ""
 
 #: src/postq/methods/shell/index.ts:478
-#: src/postq/tabs/diagnostic/initController.ts:355
-#: src/postq/tabs/diagnostic/initController.ts:359
+#: src/postq/tabs/diagnostic/initController.ts:356
+#: src/postq/tabs/diagnostic/initController.ts:360
 msgid "Failed to clear subscription cache"
 msgstr ""
 
@@ -517,12 +570,12 @@ msgstr ""
 msgid "Failed to copy!"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:240
-#: src/postq/tabs/diagnostic/initController.ts:244
-#: src/postq/tabs/diagnostic/initController.ts:274
-#: src/postq/tabs/diagnostic/initController.ts:278
-#: src/postq/tabs/diagnostic/initController.ts:315
-#: src/postq/tabs/diagnostic/initController.ts:319
+#: src/postq/tabs/diagnostic/initController.ts:241
+#: src/postq/tabs/diagnostic/initController.ts:245
+#: src/postq/tabs/diagnostic/initController.ts:275
+#: src/postq/tabs/diagnostic/initController.ts:279
+#: src/postq/tabs/diagnostic/initController.ts:316
+#: src/postq/tabs/diagnostic/initController.ts:320
 #: src/postq/tabs/manager/initController.ts:144
 #: src/postq/tabs/manager/initController.ts:154
 #: src/postq/tabs/manager/initController.ts:172
@@ -595,7 +648,7 @@ msgstr ""
 msgid "Get global check"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:235
+#: src/postq/tabs/diagnostic/initController.ts:236
 msgid "Global check"
 msgstr ""
 
@@ -950,6 +1003,10 @@ msgstr ""
 msgid "Its servers disappear from the list."
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:55
+msgid "Journal and archive"
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:94
 msgid "KB"
 msgstr ""
@@ -1208,6 +1265,10 @@ msgstr ""
 msgid "Own server"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:66
+msgid "Partial collection"
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:335
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:765
 msgid "Paste the subscription link https://…"
@@ -1358,6 +1419,10 @@ msgstr ""
 msgid "Restored. Reload the page to see the settings."
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:132
+msgid "Review the archive before sharing it."
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:909
 msgid "Router"
 msgstr ""
@@ -1376,6 +1441,10 @@ msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:519
 msgid "Router settings (OpenWrt)"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:54
+msgid "Routing and firewall"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/checks/runNftCheck.ts:77
@@ -1400,6 +1469,14 @@ msgstr ""
 
 #: src/postq/tabs/diagnostic/partials/renderRunAction.ts:15
 msgid "Run Diagnostic"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:33
+msgid "Runs network checks for up to 180 seconds and up to 20 MiB of test payload. Network overhead is extra."
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:128
+msgid "s"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/partials/renderSnapshots.ts:48
@@ -1459,7 +1536,7 @@ msgstr ""
 msgid "Settings snapshots"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:303
+#: src/postq/tabs/diagnostic/initController.ts:304
 #: src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:118
 msgid "Show sing-box config"
 msgstr ""
@@ -1537,6 +1614,10 @@ msgstr ""
 msgid "Sort by ping"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:145
+msgid "Start diagnostics"
+msgstr ""
+
 #: src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:71
 msgid "Start PostQ VPN"
 msgstr ""
@@ -1570,7 +1651,7 @@ msgstr ""
 msgid "Subscription active"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:348
+#: src/postq/tabs/diagnostic/initController.ts:349
 msgid "Subscription cache cleared and re-downloaded"
 msgstr ""
 
@@ -1633,6 +1714,10 @@ msgstr ""
 msgid "Switching sing-box core, this may take a few minutes…"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:50
+msgid "System and core"
+msgstr ""
+
 #: src/postq/tabs/dashboard/initController.ts:527
 msgid "System info"
 msgstr ""
@@ -1653,6 +1738,10 @@ msgstr ""
 msgid "Test latency"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:72
+msgid "The active outbound changed during collection."
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:259
 msgid "The bootstrap DNS is an IP address, for example 77.88.8.8"
 msgstr ""
@@ -1661,6 +1750,19 @@ msgstr ""
 #: src/postq/tabs/diagnostic/partials/renderRouteCheck.ts:47
 #: src/postq/tabs/diagnostic/partials/renderRouteCheck.ts:55
 msgid "The check could not be completed"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:74
+msgid "The checks could not confirm the active outbound."
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:73
+msgid "The checks do not verify client traffic through the VPN."
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:71
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:82
+msgid "The collection worker stopped unexpectedly."
 msgstr ""
 
 #: src/postq/tabs/diagnostic/helpers/describeRouteCheck.ts:31
@@ -1683,6 +1785,10 @@ msgstr ""
 msgid "The list of servers has not been received yet: update the subscription."
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:78
+msgid "The LuCI session cannot access diagnostics."
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:1345
 msgid "The PostQ VPN and sing-box log in one file"
 msgstr ""
@@ -1703,6 +1809,10 @@ msgstr ""
 
 #: src/postq/tabs/diagnostic/helpers/getEnvironmentItems.ts:49
 msgid "The router clock is right"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:83
+msgid "The router could not prepare temporary diagnostic storage."
 msgstr ""
 
 #: src/postq/tabs/diagnostic/helpers/getEnvironmentItems.ts:61
@@ -1761,6 +1871,10 @@ msgstr ""
 msgid "The VPN stops working"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:79
+msgid "There is insufficient temporary space or available memory."
+msgstr ""
+
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/control.js:537
 msgid "This router had its own NetShift settings."
 msgstr ""
@@ -1799,6 +1913,10 @@ msgstr ""
 msgid "Traffic Total"
 msgstr ""
 
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:62
+msgid "Transport stability"
+msgstr ""
+
 #: src/postq/tabs/diagnostic/partials/renderWikiDisclaimer.ts:26
 msgid "Troubleshooting"
 msgstr ""
@@ -1832,12 +1950,12 @@ msgid "Turning on…"
 msgstr ""
 
 #: src/postq/tabs/diagnostic/helpers/getPostqVersionRow.ts:7
-#: src/postq/tabs/diagnostic/initController.ts:47
 #: src/postq/tabs/diagnostic/initController.ts:48
 #: src/postq/tabs/diagnostic/initController.ts:49
 #: src/postq/tabs/diagnostic/initController.ts:50
 #: src/postq/tabs/diagnostic/initController.ts:51
 #: src/postq/tabs/diagnostic/initController.ts:52
+#: src/postq/tabs/diagnostic/initController.ts:53
 #: src/postq/tabs/manager/cards.ts:436
 #: src/postq/tabs/manager/initController.ts:45
 #: src/postq/tabs/manager/initController.ts:46
@@ -1990,7 +2108,7 @@ msgstr ""
 msgid "via %s"
 msgstr ""
 
-#: src/postq/tabs/diagnostic/initController.ts:269
+#: src/postq/tabs/diagnostic/initController.ts:270
 #: src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:109
 msgid "View logs"
 msgstr ""
@@ -2001,6 +2119,10 @@ msgstr ""
 
 #: src/validators/validateProxyUrl.ts:32
 msgid "VMess needs the sing-box-extended core"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:61
+msgid "VPN connection"
 msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:1293
@@ -2017,6 +2139,11 @@ msgstr ""
 
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:623
 msgid "Waiting for the panel's answer"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:53
+#: src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:60
+msgid "Web endpoints"
 msgstr ""
 
 #: src/postq/tabs/manager/initController.ts:477

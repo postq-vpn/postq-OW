@@ -63,6 +63,13 @@
     ]
   },
   {
+    "call": "A collection is already running or a result is in use.",
+    "key": "A collection is already running or a result is in use.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:77"
+    ]
+  },
+  {
     "call": "A dead server was left",
     "key": "A dead server was left",
     "places": [
@@ -116,6 +123,14 @@
     "key": "Active Connections",
     "places": [
       "src/postq/tabs/dashboard/initController.ts:530"
+    ]
+  },
+  {
+    "call": "Active outbound",
+    "key": "Active outbound",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:51",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:58"
     ]
   },
   {
@@ -186,6 +201,13 @@
     "key": "Apply",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:279"
+    ]
+  },
+  {
+    "call": "Archive creation failed",
+    "key": "Archive creation failed",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:68"
     ]
   },
   {
@@ -292,10 +314,18 @@
     "call": "Cancel",
     "key": "Cancel",
     "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:151",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:391",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:377",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:405",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:100"
+    ]
+  },
+  {
+    "call": "Cancelling diagnostics…",
+    "key": "Cancelling diagnostics…",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:206"
     ]
   },
   {
@@ -451,7 +481,7 @@
     "call": "Clearing subscription cache and re-downloading… this may take a minute",
     "key": "Clearing subscription cache and re-downloading… this may take a minute",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:340"
+      "src/postq/tabs/diagnostic/initController.ts:341"
     ]
   },
   {
@@ -469,6 +499,20 @@
       "src/postq/tabs/dashboard/initController.ts:791",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/control.js:188",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/snapshots.js:74"
+    ]
+  },
+  {
+    "call": "Collection cancelled",
+    "key": "Collection cancelled",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:67"
+    ]
+  },
+  {
+    "call": "Collection finished",
+    "key": "Collection finished",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:65"
     ]
   },
   {
@@ -565,10 +609,26 @@
     ]
   },
   {
+    "call": "Could not read connection diagnostics.",
+    "key": "Could not read connection diagnostics.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:184",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:188"
+    ]
+  },
+  {
     "call": "Could not save the home LAN IPv6 settings.",
     "key": "Could not save the home LAN IPv6 settings.",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:84"
+    ]
+  },
+  {
+    "call": "Could not update connection diagnostics.",
+    "key": "Could not update connection diagnostics.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:203",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:212"
     ]
   },
   {
@@ -607,6 +667,13 @@
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:658",
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:667"
+    ]
+  },
+  {
+    "call": "Delete result",
+    "key": "Delete result",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:162"
     ]
   },
   {
@@ -673,6 +740,14 @@
     "key": "Disable autostart",
     "places": [
       "src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:81"
+    ]
+  },
+  {
+    "call": "DNS",
+    "key": "DNS",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:52",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:59"
     ]
   },
   {
@@ -752,6 +827,13 @@
     ]
   },
   {
+    "call": "Download report",
+    "key": "Download report",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:156"
+    ]
+  },
+  {
     "call": "Download the log for support",
     "key": "Download the log for support",
     "places": [
@@ -823,6 +905,13 @@
     ]
   },
   {
+    "call": "Extended connection diagnostics",
+    "key": "Extended connection diagnostics",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:20"
+    ]
+  },
+  {
     "call": "Extended core with all features (~105 MB)",
     "key": "Extended core with all features (~105 MB)",
     "places": [
@@ -834,8 +923,8 @@
     "key": "Failed to clear subscription cache",
     "places": [
       "src/postq/methods/shell/index.ts:478",
-      "src/postq/tabs/diagnostic/initController.ts:355",
-      "src/postq/tabs/diagnostic/initController.ts:359"
+      "src/postq/tabs/diagnostic/initController.ts:356",
+      "src/postq/tabs/diagnostic/initController.ts:360"
     ]
   },
   {
@@ -849,12 +938,12 @@
     "call": "Failed to execute!",
     "key": "Failed to execute!",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:240",
-      "src/postq/tabs/diagnostic/initController.ts:244",
-      "src/postq/tabs/diagnostic/initController.ts:274",
-      "src/postq/tabs/diagnostic/initController.ts:278",
-      "src/postq/tabs/diagnostic/initController.ts:315",
-      "src/postq/tabs/diagnostic/initController.ts:319",
+      "src/postq/tabs/diagnostic/initController.ts:241",
+      "src/postq/tabs/diagnostic/initController.ts:245",
+      "src/postq/tabs/diagnostic/initController.ts:275",
+      "src/postq/tabs/diagnostic/initController.ts:279",
+      "src/postq/tabs/diagnostic/initController.ts:316",
+      "src/postq/tabs/diagnostic/initController.ts:320",
       "src/postq/tabs/manager/initController.ts:144",
       "src/postq/tabs/manager/initController.ts:154",
       "src/postq/tabs/manager/initController.ts:172",
@@ -966,7 +1055,7 @@
     "call": "Global check",
     "key": "Global check",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:235"
+      "src/postq/tabs/diagnostic/initController.ts:236"
     ]
   },
   {
@@ -1573,6 +1662,13 @@
     ]
   },
   {
+    "call": "Journal and archive",
+    "key": "Journal and archive",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:55"
+    ]
+  },
+  {
     "call": "KB",
     "key": "KB",
     "places": [
@@ -2008,6 +2104,13 @@
     ]
   },
   {
+    "call": "Partial collection",
+    "key": "Partial collection",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:66"
+    ]
+  },
+  {
     "call": "Paste the subscription link https://…",
     "key": "Paste the subscription link https://…",
     "places": [
@@ -2263,6 +2366,13 @@
     ]
   },
   {
+    "call": "Review the archive before sharing it.",
+    "key": "Review the archive before sharing it.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:132"
+    ]
+  },
+  {
     "call": "Router",
     "key": "Router",
     "places": [
@@ -2295,6 +2405,13 @@
     "key": "Router settings (OpenWrt)",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:519"
+    ]
+  },
+  {
+    "call": "Routing and firewall",
+    "key": "Routing and firewall",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:54"
     ]
   },
   {
@@ -2337,6 +2454,20 @@
     "key": "Run Diagnostic",
     "places": [
       "src/postq/tabs/diagnostic/partials/renderRunAction.ts:15"
+    ]
+  },
+  {
+    "call": "Runs network checks for up to 180 seconds and up to 20 MiB of test payload. Network overhead is extra.",
+    "key": "Runs network checks for up to 180 seconds and up to 20 MiB of test payload. Network overhead is extra.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:33"
+    ]
+  },
+  {
+    "call": "s",
+    "key": "s",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:128"
     ]
   },
   {
@@ -2442,7 +2573,7 @@
     "call": "Show sing-box config",
     "key": "Show sing-box config",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:303",
+      "src/postq/tabs/diagnostic/initController.ts:304",
       "src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:118"
     ]
   },
@@ -2574,6 +2705,13 @@
     ]
   },
   {
+    "call": "Start diagnostics",
+    "key": "Start diagnostics",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:145"
+    ]
+  },
+  {
     "call": "Start PostQ VPN",
     "key": "Start PostQ VPN",
     "places": [
@@ -2634,7 +2772,7 @@
     "call": "Subscription cache cleared and re-downloaded",
     "key": "Subscription cache cleared and re-downloaded",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:348"
+      "src/postq/tabs/diagnostic/initController.ts:349"
     ]
   },
   {
@@ -2739,6 +2877,13 @@
     ]
   },
   {
+    "call": "System and core",
+    "key": "System and core",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:50"
+    ]
+  },
+  {
     "call": "System info",
     "key": "System info",
     "places": [
@@ -2774,6 +2919,13 @@
     ]
   },
   {
+    "call": "The active outbound changed during collection.",
+    "key": "The active outbound changed during collection.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:72"
+    ]
+  },
+  {
     "call": "The bootstrap DNS is an IP address, for example 77.88.8.8",
     "key": "The bootstrap DNS is an IP address, for example 77.88.8.8",
     "places": [
@@ -2787,6 +2939,28 @@
       "src/postq/tabs/diagnostic/partials/renderRouteCheck.ts:43",
       "src/postq/tabs/diagnostic/partials/renderRouteCheck.ts:47",
       "src/postq/tabs/diagnostic/partials/renderRouteCheck.ts:55"
+    ]
+  },
+  {
+    "call": "The checks could not confirm the active outbound.",
+    "key": "The checks could not confirm the active outbound.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:74"
+    ]
+  },
+  {
+    "call": "The checks do not verify client traffic through the VPN.",
+    "key": "The checks do not verify client traffic through the VPN.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:73"
+    ]
+  },
+  {
+    "call": "The collection worker stopped unexpectedly.",
+    "key": "The collection worker stopped unexpectedly.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:71",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:82"
     ]
   },
   {
@@ -2825,6 +2999,13 @@
     ]
   },
   {
+    "call": "The LuCI session cannot access diagnostics.",
+    "key": "The LuCI session cannot access diagnostics.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:78"
+    ]
+  },
+  {
     "call": "The PostQ VPN and sing-box log in one file",
     "key": "The PostQ VPN and sing-box log in one file",
     "places": [
@@ -2859,6 +3040,13 @@
     "key": "The router clock is right",
     "places": [
       "src/postq/tabs/diagnostic/helpers/getEnvironmentItems.ts:49"
+    ]
+  },
+  {
+    "call": "The router could not prepare temporary diagnostic storage.",
+    "key": "The router could not prepare temporary diagnostic storage.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:83"
     ]
   },
   {
@@ -2960,6 +3148,13 @@
     ]
   },
   {
+    "call": "There is insufficient temporary space or available memory.",
+    "key": "There is insufficient temporary space or available memory.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:79"
+    ]
+  },
+  {
     "call": "This router had its own NetShift settings.",
     "key": "This router had its own NetShift settings.",
     "places": [
@@ -3019,6 +3214,13 @@
     "key": "Traffic Total",
     "places": [
       "src/postq/tabs/dashboard/initController.ts:491"
+    ]
+  },
+  {
+    "call": "Transport stability",
+    "key": "Transport stability",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:62"
     ]
   },
   {
@@ -3082,12 +3284,12 @@
     "key": "unknown",
     "places": [
       "src/postq/tabs/diagnostic/helpers/getPostqVersionRow.ts:7",
-      "src/postq/tabs/diagnostic/initController.ts:47",
       "src/postq/tabs/diagnostic/initController.ts:48",
       "src/postq/tabs/diagnostic/initController.ts:49",
       "src/postq/tabs/diagnostic/initController.ts:50",
       "src/postq/tabs/diagnostic/initController.ts:51",
       "src/postq/tabs/diagnostic/initController.ts:52",
+      "src/postq/tabs/diagnostic/initController.ts:53",
       "src/postq/tabs/manager/cards.ts:436",
       "src/postq/tabs/manager/initController.ts:45",
       "src/postq/tabs/manager/initController.ts:46",
@@ -3324,7 +3526,7 @@
     "call": "View logs",
     "key": "View logs",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:269",
+      "src/postq/tabs/diagnostic/initController.ts:270",
       "src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:109"
     ]
   },
@@ -3340,6 +3542,13 @@
     "key": "VMess needs the sing-box-extended core",
     "places": [
       "src/validators/validateProxyUrl.ts:32"
+    ]
+  },
+  {
+    "call": "VPN connection",
+    "key": "VPN connection",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:61"
     ]
   },
   {
@@ -3368,6 +3577,14 @@
     "key": "Waiting for the panel's answer",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:623"
+    ]
+  },
+  {
+    "call": "Web endpoints",
+    "key": "Web endpoints",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:53",
+      "src/postq/tabs/diagnostic/partials/renderConnectionDiagnostics.ts:60"
     ]
   },
   {

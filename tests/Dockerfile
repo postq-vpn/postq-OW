@@ -80,6 +80,9 @@ RUN opkg update && \
         jq \
         coreutils-base64 \
         bind-dig \
+        flock \
+        coreutils-stat \
+        coreutils-timeout \
         nftables \
     && rm -rf /var/opkg-lists/*
 

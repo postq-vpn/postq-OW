@@ -25777,6 +25777,15 @@ CEOF
     rm -rf "$work"
 }
 
+test_diagnostics_fixture() {
+    header "Extended connection diagnostics fixture"
+    if POSTQ_SRC="$POSTQ_SRC" /bin/ash /postq/tests/diagnostics-fixture.sh; then
+        pass "selector resolution, archive privacy and partial result"
+    else
+        fail "extended diagnostics fixture"
+    fi
+}
+
 test_support_report() {
     header "Support report: what is masked, what is kept, the crash log"
 

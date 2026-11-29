@@ -13,6 +13,7 @@ import {
   renderRunAction,
   renderSnapshots,
   renderSupportReport,
+  renderConnectionDiagnostics,
   renderSystemInfo,
 } from './partials';
 import { PostQShellMethods } from '../../methods';
@@ -588,7 +589,7 @@ function onPageMount() {
   // Report for support (keeps its own state)
   document
     .getElementById('pdk_diagnostic-page-support-report')
-    ?.replaceChildren(renderSupportReport());
+    ?.replaceChildren(renderSupportReport(), renderConnectionDiagnostics());
 
   // Initial services info fetch
   fetchServicesInfo();

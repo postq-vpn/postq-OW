@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=postq
 
-PKG_VERSION := $(if $(POSTQ_VERSION),$(POSTQ_VERSION),1.0.9)
+PKG_VERSION := $(if $(POSTQ_VERSION),$(POSTQ_VERSION),1.0.10)
 
 PKG_RELEASE:=1
 
@@ -14,7 +14,7 @@ include $(INCLUDE_DIR)/package.mk
 define Package/postq
 	SECTION:=net
 	CATEGORY:=Network
-	DEPENDS:=+sing-box +curl +jq +kmod-nft-tproxy +coreutils-base64 +bind-dig
+	DEPENDS:=+sing-box +curl +jq +kmod-nft-tproxy +coreutils-base64 +bind-dig +flock +coreutils-stat +coreutils-timeout
 	CONFLICTS:=netshift https-dns-proxy nextdns luci-app-passwall luci-app-passwall2
 	TITLE:=Domain routing app
 	URL:=https://github.com/postq-vpn/postq-OW

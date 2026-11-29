@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: POSTQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 12:06+0300\n"
-"PO-Revision-Date: 2026-11-24 12:06+0300\n"
+"POT-Creation-Date: 2026-11-29 18:46+0300\n"
+"PO-Revision-Date: 2026-11-29 18:46+0300\n"
 "Last-Translator: PostqVPN\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -44,6 +44,9 @@ msgstr "✘ Отключено"
 msgid "✘ Stopped"
 msgstr "✘ Остановлен"
 
+msgid "A collection is already running or a result is in use."
+msgstr "Сбор уже идёт или результат занят."
+
 msgid "A dead server was left"
 msgstr "Мёртвый сервер оставлен"
 
@@ -67,6 +70,9 @@ msgstr "Активный"
 
 msgid "Active Connections"
 msgstr "Активные соединения"
+
+msgid "Active outbound"
+msgstr "Активный сервер"
 
 msgid "Add"
 msgstr "Добавить"
@@ -97,6 +103,9 @@ msgstr "Другая ссылка для этой подписки"
 
 msgid "Apply"
 msgstr "Применить"
+
+msgid "Archive creation failed"
+msgstr "Не удалось создать архив"
 
 msgid "At least one proxy link must be specified."
 msgstr "Необходимо указать хотя бы одну прокси-ссылку."
@@ -142,6 +151,9 @@ msgstr "Браузер использует FakeIP"
 
 msgid "Cancel"
 msgstr "Отмена"
+
+msgid "Cancelling diagnostics…"
+msgstr "Отмена диагностики…"
 
 msgid "Cannot receive checks result"
 msgstr "Не удалось получить результаты проверки"
@@ -209,6 +221,12 @@ msgstr "Клиент для ссылок naive+https:// (~4 МБ), работа�
 msgid "Close"
 msgstr "Закрыть"
 
+msgid "Collection cancelled"
+msgstr "Сбор отменён"
+
+msgid "Collection finished"
+msgstr "Сбор завершён"
+
 msgid "Collects the versions, settings, configuration, state and logs in one text, with passwords, keys, links and server addresses hidden. Send it when you ask for help."
 msgstr "Собирает версии, настройки, конфигурацию, состояние и журналы в один текст, скрывая пароли, ключи, ссылки и адреса серверов. Отправьте его, когда просите о помощи."
 
@@ -248,8 +266,14 @@ msgstr "Истекло время ожидания переключения яд
 msgid "Could not check for updates: %s"
 msgstr "Не удалось проверить обновления: %s"
 
+msgid "Could not read connection diagnostics."
+msgstr "Не удалось прочитать результаты диагностики."
+
 msgid "Could not save the home LAN IPv6 settings."
 msgstr "Не удалось сохранить настройки IPv6 домашней сети."
+
+msgid "Could not update connection diagnostics."
+msgstr "Не удалось выполнить действие диагностики."
 
 msgid "Currently unavailable"
 msgstr "Временно недоступно"
@@ -265,6 +289,9 @@ msgstr "по умолчанию"
 
 msgid "Delete"
 msgstr "Удалить"
+
+msgid "Delete result"
+msgstr "Удалить результат"
 
 msgid "Delete the subscription?"
 msgstr "Удалить подписку?"
@@ -292,6 +319,9 @@ msgstr "Напрямую"
 
 msgid "Disable autostart"
 msgstr "Отключить автостарт"
+
+msgid "DNS"
+msgstr "DNS"
 
 msgid "DNS on router"
 msgstr "DNS на роутере"
@@ -323,6 +353,9 @@ msgstr "Входящий"
 msgid "Download"
 msgstr "Скачать"
 
+msgid "Download report"
+msgstr "Скачать отчёт"
+
 msgid "Download the log for support"
 msgstr "Скачать журнал для поддержки"
 
@@ -352,6 +385,9 @@ msgstr "Истекла"
 
 msgid "Expires"
 msgstr "Действует до"
+
+msgid "Extended connection diagnostics"
+msgstr "Расширенная диагностика подключения"
 
 msgid "Extended core with all features (~105 MB)"
 msgstr "Расширенное ядро со всеми возможностями (~105 МБ)"
@@ -656,6 +692,9 @@ msgstr "Обнаружены проблемы"
 msgid "Its servers disappear from the list."
 msgstr "Её серверы пропадут из списка."
 
+msgid "Journal and archive"
+msgstr "Журнал и архив"
+
 msgid "KB"
 msgstr "КБ"
 
@@ -833,6 +872,9 @@ msgstr "Свой DNS-сервер"
 msgid "Own server"
 msgstr "Свой сервер"
 
+msgid "Partial collection"
+msgstr "Сбор выполнен частично"
+
 msgid "Paste the subscription link https://…"
 msgstr "Вставьте ссылку на подписку https://…"
 
@@ -938,6 +980,9 @@ msgstr "Восстановлено, перезапускаю службу..."
 msgid "Restored. Reload the page to see the settings."
 msgstr "Восстановлено. Перезагрузите страницу, чтобы увидеть настройки."
 
+msgid "Review the archive before sharing it."
+msgstr "Просмотрите содержимое архива перед отправкой."
+
 msgid "Router"
 msgstr "Роутер"
 
@@ -952,6 +997,9 @@ msgstr "Настройки роутера"
 
 msgid "Router settings (OpenWrt)"
 msgstr "Настройки роутера (OpenWrt)"
+
+msgid "Routing and firewall"
+msgstr "Маршрутизация и межсетевой экран"
 
 msgid "Rules mangle counters"
 msgstr "Счётчики правил mangle"
@@ -970,6 +1018,12 @@ msgstr "Правила прокси существуют"
 
 msgid "Run Diagnostic"
 msgstr "Запустить диагностику"
+
+msgid "Runs network checks for up to 180 seconds and up to 20 MiB of test payload. Network overhead is extra."
+msgstr "Сетевые проверки занимают до 180 секунд и передают до 20 МиБ полезных данных. Служебный трафик учитывается отдельно."
+
+msgid "s"
+msgstr "с"
 
 msgid "same as now"
 msgstr "совпадает с текущими"
@@ -1070,6 +1124,9 @@ msgstr "Некоторые VPN-серверы не поддерживают IPv6
 msgid "Sort by ping"
 msgstr "Сортировать по пингу"
 
+msgid "Start diagnostics"
+msgstr "Запустить диагностику"
+
 msgid "Start PostQ VPN"
 msgstr "Запустить PostQ VPN"
 
@@ -1139,6 +1196,9 @@ msgstr "Переключить на stable"
 msgid "Switching sing-box core, this may take a few minutes…"
 msgstr "Переключение ядра sing-box, это может занять несколько минут…"
 
+msgid "System and core"
+msgstr "Система и ядро"
+
 msgid "System info"
 msgstr "Системная информация"
 
@@ -1154,11 +1214,23 @@ msgstr "ТБ"
 msgid "Test latency"
 msgstr "Тестирование задержки"
 
+msgid "The active outbound changed during collection."
+msgstr "Во время сбора активный сервер изменился."
+
 msgid "The bootstrap DNS is an IP address, for example 77.88.8.8"
 msgstr "Bootstrap DNS — это IP-адрес, например 77.88.8.8"
 
 msgid "The check could not be completed"
 msgstr "Проверку выполнить не удалось"
+
+msgid "The checks could not confirm the active outbound."
+msgstr "Не удалось определить активный сервер."
+
+msgid "The checks do not verify client traffic through the VPN."
+msgstr "Прохождение трафика устройств через VPN не проверялось."
+
+msgid "The collection worker stopped unexpectedly."
+msgstr "Фоновая задача неожиданно завершилась."
 
 msgid "The DNS query is blocked"
 msgstr "DNS-запрос блокируется"
@@ -1175,6 +1247,9 @@ msgstr "Установлена последняя версия"
 msgid "The list of servers has not been received yet: update the subscription."
 msgstr "Список серверов ещё не получен — обновите подписку."
 
+msgid "The LuCI session cannot access diagnostics."
+msgstr "У этой сессии LuCI нет доступа к диагностике."
+
 msgid "The PostQ VPN and sing-box log in one file"
 msgstr "Журнал PostQ VPN и sing-box одним файлом"
 
@@ -1189,6 +1264,9 @@ msgstr "Часы роутера спешат или отстают"
 
 msgid "The router clock is right"
 msgstr "Часы роутера идут верно"
+
+msgid "The router could not prepare temporary diagnostic storage."
+msgstr "Не удалось подготовить временное хранилище на роутере."
 
 msgid "The router has a global IPv6 address, IPv6 handling is off"
 msgstr "У роутера есть глобальный адрес IPv6, а обработка IPv6 выключена"
@@ -1232,6 +1310,9 @@ msgstr "VPN остановится, пока не будет добавлена 
 msgid "The VPN stops working"
 msgstr "VPN перестанет работать"
 
+msgid "There is insufficient temporary space or available memory."
+msgstr "Недостаточно свободной памяти или места во временном хранилище."
+
 msgid "This router had its own NetShift settings."
 msgstr "На этом роутере были свои настройки NetShift."
 
@@ -1255,6 +1336,9 @@ msgstr "Трафик"
 
 msgid "Traffic Total"
 msgstr "Всего трафика"
+
+msgid "Transport stability"
+msgstr "Устойчивость транспорта"
 
 msgid "Troubleshooting"
 msgstr "Устранение неполадок"
@@ -1373,6 +1457,9 @@ msgstr "Перейти в wiki"
 msgid "VMess needs the sing-box-extended core"
 msgstr "VMess требует ядро sing-box-extended"
 
+msgid "VPN connection"
+msgstr "Подключение через VPN"
+
 msgid "VPN is off"
 msgstr "VPN выключен"
 
@@ -1384,6 +1471,9 @@ msgstr "Сервер VPN"
 
 msgid "Waiting for the panel's answer"
 msgstr "Жду ответа панели"
+
+msgid "Web endpoints"
+msgstr "Доступность сайтов"
 
 msgid "What is new in this build"
 msgstr "Что нового в этой сборке"

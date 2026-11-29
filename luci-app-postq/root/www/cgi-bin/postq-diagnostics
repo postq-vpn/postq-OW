@@ -1,0 +1,23 @@
+#!/bin/sh
+
+reject() {
+    printf 'Status: 400 Bad Request\r\nCache-Control: no-store\r\nContent-Length: 0\r\n\r\n'
+    exit 0
+}
+
+[ "$REQUEST_METHOD" = POST ] || reject
+[ "$CONTENT_TYPE" = application/x-www-form-urlencoded ] || reject
+# Both fields use only the unescaped URL-safe alphabet and have fixed lengths.
+[ "$CONTENT_LENGTH" = 59 ] || reject
+body="$(dd bs=1 count=59 2>/dev/null)" || reject
+[ "${#body}" = 59 ] || reject
+case "$body" in session=*'&job=job.'*) ;; *) reject ;; esac
+session="${body%%&job=*}"
+session="${session#session=}"
+job="${body#*&job=}"
+case "$job" in *[!a-zA-Z0-9.]*) reject ;; esac
+case "${job#job.}" in *.*) reject ;; esac
+[ "${#job}" = 14 ] && [ "${#session}" = 32 ] || reject
+# The download action has no file.exec entry point.
+. /usr/lib/postq/diagnostics.sh
+diagnostics_dispatch diagnostics_download "$session" "$job"

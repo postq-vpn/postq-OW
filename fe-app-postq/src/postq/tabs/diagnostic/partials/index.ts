@@ -5,3 +5,4 @@ export * from './renderSystemInfo';
 export * from './renderRouteCheck';
 export * from './renderSnapshots';
 export * from './renderSupportReport';
+export * from './renderConnectionDiagnostics';

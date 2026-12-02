@@ -577,8 +577,9 @@ config_get_bool() {
     # $1=var $2=section $3=option [$4=default]
     eval "$1=\"\${4:-0}\""
     case "$3" in
-        block_doh) eval "$1=\"${SCN_BLOCKDOH:-0}\"" ;;
+        block_doh)   eval "$1=\"${SCN_BLOCKDOH:-0}\"" ;;
         exclude_ntp) eval "$1=\"${SCN_NTP:-0}\"" ;;
+        tproxy_udp)  eval "$1=\"${SCN_TPROXYUDP:-1}\"" ;;
     esac
 }
 # fully_routed_ips iteration: one proxy section "frsec" carrying SCN_FULLROUTED.
@@ -942,12 +943,12 @@ SELEOF
     # nft normalises /32 and /128 host CIDRs to the bare address in its output.
     doh_v4_first="$(echo "$DOH_BLOCK_IPV4_CIDRS" | awk '{print $1}')"
     doh_v4_first="${doh_v4_first%%/*}"
-    if echo "$mangle_doh" | grep -q "ip daddr $doh_v4_first meta mark set $NFT_FAKEIP_MARK counter"; then
+    if echo "$mangle_doh" | grep -qE "ip daddr $doh_v4_first .* meta mark set $NFT_FAKEIP_MARK counter"; then
         pass "selective:doh — DoH CIDR marked in mangle ($doh_v4_first)"
     else
         fail "selective:doh — DoH CIDR mark missing in mangle ($doh_v4_first)" "$(echo "$mangle_doh" | grep -i daddr || echo "$out_doh")"
     fi
-    if echo "$mout_doh" | grep -q "ip daddr $doh_v4_first meta mark set $NFT_FAKEIP_MARK counter"; then
+    if echo "$mout_doh" | grep -qE "ip daddr $doh_v4_first .* meta mark set $NFT_FAKEIP_MARK counter"; then
         pass "selective:doh-output — DoH CIDR marked in mangle_output ($doh_v4_first)"
     else
         fail "selective:doh-output — DoH CIDR mark missing in mangle_output (router DoH probe escapes rejection)" "$(echo "$mout_doh" | grep -i daddr || echo "$mout_doh")"
@@ -955,7 +956,7 @@ SELEOF
     if echo "$mangle_doh" | grep -q "ip6 daddr @$NFT_COMMON_SET_NAME_V6"; then
         doh_v6_first="$(echo "$DOH_BLOCK_IPV6_CIDRS" | awk '{print $1}')"
         doh_v6_first="${doh_v6_first%%/*}"
-        if echo "$mout_doh" | grep -q "ip6 daddr $doh_v6_first meta mark set $NFT_FAKEIP_MARK counter"; then
+        if echo "$mout_doh" | grep -qE "ip6 daddr $doh_v6_first .* meta mark set $NFT_FAKEIP_MARK counter"; then
             pass "selective:doh-output — v6 DoH CIDR marked in mangle_output ($doh_v6_first)"
         else
             fail "selective:doh-output — v6 DoH CIDR mark missing in mangle_output ($doh_v6_first)"

@@ -214,14 +214,14 @@
     "call": "Apply and restart",
     "key": "Apply and restart",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:134"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:141"
     ]
   },
   {
     "call": "Applying…",
     "key": "Applying…",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:134"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:141"
     ]
   },
   {
@@ -292,7 +292,7 @@
     "call": "Block QUIC",
     "key": "Block QUIC",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:86"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:93"
     ]
   },
   {
@@ -771,6 +771,13 @@
     ]
   },
   {
+    "call": "Disabling forces YouTube / Instagram to use TCP. When turned off, Block QUIC is automatically set to Tunnel only.",
+    "key": "Disabling forces YouTube / Instagram to use TCP. When turned off, Block QUIC is automatically set to Tunnel only.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:63"
+    ]
+  },
+  {
     "call": "DNS",
     "key": "DNS",
     "places": [
@@ -950,7 +957,7 @@
     "call": "Failed to apply settings",
     "key": "Failed to apply settings",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:158"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:165"
     ]
   },
   {
@@ -2068,13 +2075,6 @@
     ]
   },
   {
-    "call": "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback.",
-    "key": "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback.",
-    "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:90"
-    ]
-  },
-  {
     "call": "Old settings",
     "key": "Old settings",
     "places": [
@@ -2313,7 +2313,7 @@
     "call": "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls.",
     "key": "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls.",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:124"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:131"
     ]
   },
   {
@@ -2615,7 +2615,7 @@
     "call": "Settings applied. Restarting…",
     "key": "Settings applied. Restarting…",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:155"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:162"
     ]
   },
   {
@@ -2979,7 +2979,7 @@
     "call": "TCP MSS clamp",
     "key": "TCP MSS clamp",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:120"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:127"
     ]
   },
   {
@@ -3323,6 +3323,13 @@
     ]
   },
   {
+    "call": "Tunnel only: block QUIC for proxied traffic; direct connections work normally. All: block QUIC for all traffic including sites that bypass the VPN.",
+    "key": "Tunnel only: block QUIC for proxied traffic; direct connections work normally. All: block QUIC for all traffic including sites that bypass the VPN.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:97"
+    ]
+  },
+  {
     "call": "Turn it off if some services do not open through the VPN.",
     "key": "Turn it off if some services do not open through the VPN.",
     "places": [
@@ -3368,14 +3375,7 @@
     "call": "UDP tproxy",
     "key": "UDP tproxy",
     "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:50"
-    ]
-  },
-  {
-    "call": "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking.",
-    "key": "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking.",
-    "places": [
-      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:56"
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:60"
     ]
   },
   {

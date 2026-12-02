@@ -274,4 +274,51 @@ export const styles = `
 .pdk_troubleshooting__actions {
     margin-top: 2px;
 }
+
+/* Toggle switch — mirrors .pq-ipv6__switch from postq.css */
+.pdk_troubleshooting__switch {
+    position: relative;
+    flex: 0 0 44px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.pdk_troubleshooting__switch input[type="checkbox"] {
+    position: absolute;
+    z-index: 1;
+    inset: -9px 0;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.pdk_troubleshooting__switch__track {
+    display: block;
+    height: 100%;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--rd-chip-hover, #e9e9e9);
+    transition: background-color .2s;
+}
+
+.pdk_troubleshooting__switch__track::after {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+    transition: transform .2s;
+}
+
+.pdk_troubleshooting__switch input:checked + .pdk_troubleshooting__switch__track {
+    background: var(--rd-action, #ff2181);
+}
+
+.pdk_troubleshooting__switch input:checked + .pdk_troubleshooting__switch__track::after {
+    transform: translateX(18px);
+}
 `;

@@ -38,23 +38,30 @@ export function renderTroubleshootingToggles() {
   function renderUdpToggle() {
     const checkbox = E('input', {
       type: 'checkbox',
-      class: 'pdk_troubleshooting__checkbox',
     }) as HTMLInputElement;
     checkbox.checked = tproxyUdp !== '0';
     checkbox.addEventListener('change', () => {
       tproxyUdp = checkbox.checked ? '1' : '0';
+      if (tproxyUdp === '0' && disableQuic === '0') {
+        disableQuic = '1';
+        renderQuicSelect();
+      }
     });
 
-    const udpLabel = E('label', { class: 'pdk_troubleshooting__label' }, [
+    const track = E('span', { class: 'pdk_troubleshooting__switch__track' });
+    const switchEl = E('div', { class: 'pdk_troubleshooting__switch' }, [
       checkbox,
-      E('span', {}, _('UDP tproxy')),
+      track,
     ]);
 
     udpToggleWrap.replaceChildren(
-      udpLabel,
+      E('label', { class: 'pdk_troubleshooting__label' }, [
+        switchEl,
+        E('span', {}, _('UDP tproxy')),
+      ]),
       E('p', { class: 'pdk_troubleshooting__hint' }, [
         _(
-          'Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking.',
+          'Disabling forces YouTube / Instagram to use TCP. When turned off, Block QUIC is automatically set to Tunnel only.',
         ),
       ]),
     );
@@ -82,13 +89,13 @@ export function renderTroubleshootingToggles() {
     });
 
     quicWrap.replaceChildren(
-      E('label', { class: 'pdk_troubleshooting__label' }, [
+      E('label', { class: 'pdk_troubleshooting__label--select' }, [
         E('span', {}, _('Block QUIC')),
         select,
       ]),
       E('p', { class: 'pdk_troubleshooting__hint' }, [
         _(
-          'Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback.',
+          'Tunnel only: block QUIC for proxied traffic; direct connections work normally. All: block QUIC for all traffic including sites that bypass the VPN.',
         ),
       ]),
     );
@@ -116,7 +123,7 @@ export function renderTroubleshootingToggles() {
     });
 
     mssWrap.replaceChildren(
-      E('label', { class: 'pdk_troubleshooting__label' }, [
+      E('label', { class: 'pdk_troubleshooting__label--select' }, [
         E('span', {}, _('TCP MSS clamp')),
         select,
       ]),

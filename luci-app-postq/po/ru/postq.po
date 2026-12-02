@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: POSTQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 19:14+0800\n"
-"PO-Revision-Date: 2026-12-02 19:14+0800\n"
+"POT-Creation-Date: 2026-12-02 20:34+0800\n"
+"PO-Revision-Date: 2026-12-02 20:34+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ru\n"
@@ -331,6 +331,9 @@ msgstr "Напрямую"
 
 msgid "Disable autostart"
 msgstr "Отключить автостарт"
+
+msgid "Disabling forces YouTube / Instagram to use TCP. When turned off, Block QUIC is automatically set to Tunnel only."
+msgstr "При отключении YouTube / Instagram переходят на TCP. Блокировка QUIC автоматически выставляется в «Только туннель»."
 
 msgid "DNS"
 msgstr "DNS"
@@ -857,9 +860,6 @@ msgstr "Выкл."
 msgid "Off — the VPN works more reliably"
 msgstr "Отключён — так VPN работает надёжнее"
 
-msgid "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback."
-msgstr "Выкл.: QUIC не блокируется. Только туннель: отклонять QUIC, идущий через туннель. Всё: также блокировать прямой QUIC (UDP/443) для принудительного переключения на TCP."
-
 msgid "Old settings"
 msgstr "Старые настройки"
 
@@ -1382,6 +1382,9 @@ msgstr "TUIC требует ядро sing-box, собранное с QUIC"
 msgid "Tunnel only"
 msgstr "Только туннель"
 
+msgid "Tunnel only: block QUIC for proxied traffic; direct connections work normally. All: block QUIC for all traffic including sites that bypass the VPN."
+msgstr "Только туннель: блокировать QUIC для трафика через VPN; прямые соединения работают нормально. Всё: блокировать QUIC для любого трафика, включая сайты без VPN."
+
 msgid "Turn it off if some services do not open through the VPN."
 msgstr "Отключите его, если какие-то сервисы не открываются через VPN."
 
@@ -1402,9 +1405,6 @@ msgstr "Включаю…"
 
 msgid "UDP tproxy"
 msgstr "UDP tproxy"
-
-msgid "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking."
-msgstr "Снимите флажок, чтобы отключить UDP tproxy и перевести YouTube / Instagram на TCP. Рекомендуется вместе с блокировкой QUIC."
 
 msgid "unknown"
 msgstr "неизвестно"

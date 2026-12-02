@@ -579,7 +579,7 @@ config_get_bool() {
     case "$3" in
         block_doh)   eval "$1=\"${SCN_BLOCKDOH:-0}\"" ;;
         exclude_ntp) eval "$1=\"${SCN_NTP:-0}\"" ;;
-        tproxy_udp)  eval "$1=\"${SCN_TPROXYUDP:-1}\"" ;;
+        tproxy_udp)  eval "$1=\"${SCN_TPROXYUDP:-0}\"" ;;
     esac
 }
 # fully_routed_ips iteration: one proxy section "frsec" carrying SCN_FULLROUTED.
@@ -755,6 +755,22 @@ SELEOF
         fail "selective:bypass — unconditional mark-all rule still present" "mangle: $markall_lines mangle_output: $mout_markall_lines"
     fi
 
+    # tproxy_udp defaults to 0: a UDP return must be inserted at position 0 of
+    # both mangle chains so UDP is never marked or blackholed by the routing table.
+    local udp_ret_m udp_ret_mo first_mark_m first_mark_mo
+    udp_ret_m="$(echo "$mangle1" | grep -n 'meta l4proto udp return$' | head -1 | cut -d: -f1)"
+    udp_ret_mo="$(echo "$mout1" | grep -n 'meta l4proto udp return$' | head -1 | cut -d: -f1)"
+    first_mark_m="$(echo "$mangle1" | grep -n 'meta mark set' | head -1 | cut -d: -f1)"
+    first_mark_mo="$(echo "$mout1" | grep -n 'meta mark set' | head -1 | cut -d: -f1)"
+    if [ -n "$udp_ret_m" ] && [ -n "$udp_ret_mo" ] && \
+       [ "$udp_ret_m" -lt "${first_mark_m:-9999}" ] && \
+       [ "$udp_ret_mo" -lt "${first_mark_mo:-9999}" ]; then
+        pass "selective:tproxy_udp=0 — UDP return before marks in mangle and mangle_output"
+    else
+        fail "selective:tproxy_udp=0 — UDP return missing or not before marks" \
+            "mangle_line=$udp_ret_m mout_line=$udp_ret_mo first_mangle=$first_mark_m first_mout=$first_mark_mo"
+    fi
+
     # router-originated OUTPUT marking fix: the returns MUST precede the marks in mangle_output. sing-box's
     # OWN egress carries NFT_OUTBOUND_MARK (route.default_mark, task-033) and
     # must escape re-marking (that is what makes OUTPUT marking loop-safe);
@@ -773,7 +789,7 @@ SELEOF
     # ── Scenario 3: global_proxy override -> mark-all present ────────
     local out3 mangle3 mout3
     out3="$(SCN_TABLE="selmark_gp_$$" SCN_IPV6=0 SCN_GLOBALPROXY="gpsec" SCN_BLOCKDOH=0 \
-        SCN_FULLROUTED="" sh "$drv" 2>/dev/null)"
+        SCN_TPROXYUDP=1 SCN_FULLROUTED="" sh "$drv" 2>/dev/null)"
     nft delete table inet "selmark_gp_$$" 2>/dev/null
     mangle3="$(sel_section "$out3" MANGLE)"
     mout3="$(sel_section "$out3" MANGLE_OUTPUT)"

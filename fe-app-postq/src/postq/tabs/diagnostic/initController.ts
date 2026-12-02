@@ -15,6 +15,7 @@ import {
   renderSupportReport,
   renderConnectionDiagnostics,
   renderSystemInfo,
+  renderTroubleshootingToggles,
 } from './partials';
 import { PostQShellMethods } from '../../methods';
 import { fetchServicesInfo } from '../../fetchers';
@@ -590,6 +591,10 @@ function onPageMount() {
   document
     .getElementById('pdk_diagnostic-page-support-report')
     ?.replaceChildren(renderSupportReport(), renderConnectionDiagnostics());
+  // Troubleshooting toggles: tproxy_udp, mss_clamp (keep their own state)
+  document
+    .getElementById('pdk_diagnostic-page-troubleshooting')
+    ?.replaceChildren(renderTroubleshootingToggles());
 
   // Initial services info fetch
   fetchServicesInfo();

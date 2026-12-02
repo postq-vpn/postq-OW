@@ -6,3 +6,4 @@ export * from './renderRouteCheck';
 export * from './renderSnapshots';
 export * from './renderSupportReport';
 export * from './renderConnectionDiagnostics';
+export * from './renderTroubleshootingToggles';

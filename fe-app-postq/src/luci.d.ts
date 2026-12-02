@@ -48,6 +48,14 @@ declare global {
       section: string,
       option: string,
     ) => string | string[] | null | undefined;
+    set: (
+      conf: string,
+      section: string,
+      option: string,
+      value: string | string[],
+    ) => void;
+    save: () => Promise<void>;
+    commit: (conf: string) => Promise<void>;
   };
 
   const _ = (_key: string) => string;

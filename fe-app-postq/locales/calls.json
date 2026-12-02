@@ -169,6 +169,13 @@
     ]
   },
   {
+    "call": "All (tunnel + direct)",
+    "key": "All (tunnel + direct)",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:16"
+    ]
+  },
+  {
     "call": "All subscriptions updated",
     "key": "All subscriptions updated",
     "places": [
@@ -201,6 +208,20 @@
     "key": "Apply",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/dns.js:279"
+    ]
+  },
+  {
+    "call": "Apply and restart",
+    "key": "Apply and restart",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:134"
+    ]
+  },
+  {
+    "call": "Applying…",
+    "key": "Applying…",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:134"
     ]
   },
   {
@@ -265,6 +286,13 @@
     "key": "Block and DNS rules",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/control.js:519"
+    ]
+  },
+  {
+    "call": "Block QUIC",
+    "key": "Block QUIC",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:86"
     ]
   },
   {
@@ -481,7 +509,7 @@
     "call": "Clearing subscription cache and re-downloading… this may take a minute",
     "key": "Clearing subscription cache and re-downloading… this may take a minute",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:341"
+      "src/postq/tabs/diagnostic/initController.ts:342"
     ]
   },
   {
@@ -919,12 +947,19 @@
     ]
   },
   {
+    "call": "Failed to apply settings",
+    "key": "Failed to apply settings",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:158"
+    ]
+  },
+  {
     "call": "Failed to clear subscription cache",
     "key": "Failed to clear subscription cache",
     "places": [
       "src/postq/methods/shell/index.ts:478",
-      "src/postq/tabs/diagnostic/initController.ts:356",
-      "src/postq/tabs/diagnostic/initController.ts:360"
+      "src/postq/tabs/diagnostic/initController.ts:357",
+      "src/postq/tabs/diagnostic/initController.ts:361"
     ]
   },
   {
@@ -938,12 +973,12 @@
     "call": "Failed to execute!",
     "key": "Failed to execute!",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:241",
-      "src/postq/tabs/diagnostic/initController.ts:245",
-      "src/postq/tabs/diagnostic/initController.ts:275",
-      "src/postq/tabs/diagnostic/initController.ts:279",
-      "src/postq/tabs/diagnostic/initController.ts:316",
-      "src/postq/tabs/diagnostic/initController.ts:320",
+      "src/postq/tabs/diagnostic/initController.ts:242",
+      "src/postq/tabs/diagnostic/initController.ts:246",
+      "src/postq/tabs/diagnostic/initController.ts:276",
+      "src/postq/tabs/diagnostic/initController.ts:280",
+      "src/postq/tabs/diagnostic/initController.ts:317",
+      "src/postq/tabs/diagnostic/initController.ts:321",
       "src/postq/tabs/manager/initController.ts:144",
       "src/postq/tabs/manager/initController.ts:154",
       "src/postq/tabs/manager/initController.ts:172",
@@ -1055,7 +1090,7 @@
     "call": "Global check",
     "key": "Global check",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:236"
+      "src/postq/tabs/diagnostic/initController.ts:237"
     ]
   },
   {
@@ -2018,10 +2053,25 @@
     ]
   },
   {
+    "call": "Off",
+    "key": "Off",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:7",
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:14"
+    ]
+  },
+  {
     "call": "Off — the VPN works more reliably",
     "key": "Off — the VPN works more reliably",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:65"
+    ]
+  },
+  {
+    "call": "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback.",
+    "key": "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:90"
     ]
   },
   {
@@ -2257,6 +2307,13 @@
     "key": "Reconnect devices to the home network to renew their addresses.",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/lan_ipv6.js:82"
+    ]
+  },
+  {
+    "call": "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls.",
+    "key": "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:124"
     ]
   },
   {
@@ -2555,6 +2612,13 @@
     ]
   },
   {
+    "call": "Settings applied. Restarting…",
+    "key": "Settings applied. Restarting…",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:155"
+    ]
+  },
+  {
     "call": "Settings of the previous install",
     "key": "Settings of the previous install",
     "places": [
@@ -2573,7 +2637,7 @@
     "call": "Show sing-box config",
     "key": "Show sing-box config",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:304",
+      "src/postq/tabs/diagnostic/initController.ts:305",
       "src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:118"
     ]
   },
@@ -2772,7 +2836,7 @@
     "call": "Subscription cache cleared and re-downloaded",
     "key": "Subscription cache cleared and re-downloaded",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:349"
+      "src/postq/tabs/diagnostic/initController.ts:350"
     ]
   },
   {
@@ -2909,6 +2973,13 @@
     "key": "TB",
     "places": [
       "../luci-app-postq/htdocs/luci-static/resources/view/postq/home.js:94"
+    ]
+  },
+  {
+    "call": "TCP MSS clamp",
+    "key": "TCP MSS clamp",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:120"
     ]
   },
   {
@@ -3231,10 +3302,24 @@
     ]
   },
   {
+    "call": "Troubleshooting options",
+    "key": "Troubleshooting options",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:31"
+    ]
+  },
+  {
     "call": "TUIC needs a sing-box core built with QUIC",
     "key": "TUIC needs a sing-box core built with QUIC",
     "places": [
       "src/validators/validateProxyUrl.ts:61"
+    ]
+  },
+  {
+    "call": "Tunnel only",
+    "key": "Tunnel only",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:15"
     ]
   },
   {
@@ -3280,16 +3365,30 @@
     ]
   },
   {
+    "call": "UDP tproxy",
+    "key": "UDP tproxy",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:50"
+    ]
+  },
+  {
+    "call": "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking.",
+    "key": "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking.",
+    "places": [
+      "src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:56"
+    ]
+  },
+  {
     "call": "unknown",
     "key": "unknown",
     "places": [
       "src/postq/tabs/diagnostic/helpers/getPostqVersionRow.ts:7",
-      "src/postq/tabs/diagnostic/initController.ts:48",
       "src/postq/tabs/diagnostic/initController.ts:49",
       "src/postq/tabs/diagnostic/initController.ts:50",
       "src/postq/tabs/diagnostic/initController.ts:51",
       "src/postq/tabs/diagnostic/initController.ts:52",
       "src/postq/tabs/diagnostic/initController.ts:53",
+      "src/postq/tabs/diagnostic/initController.ts:54",
       "src/postq/tabs/manager/cards.ts:436",
       "src/postq/tabs/manager/initController.ts:45",
       "src/postq/tabs/manager/initController.ts:46",
@@ -3526,7 +3625,7 @@
     "call": "View logs",
     "key": "View logs",
     "places": [
-      "src/postq/tabs/diagnostic/initController.ts:270",
+      "src/postq/tabs/diagnostic/initController.ts:271",
       "src/postq/tabs/diagnostic/partials/renderAvailableActions.ts:109"
     ]
   },

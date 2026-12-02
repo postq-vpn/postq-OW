@@ -62,6 +62,13 @@ config settings 'settings'
         option exclude_bittorrent '0'
         option shutdown_correctly '0'
         option block_doh '0'
+        # Disable UDP tproxy: forces QUIC (YouTube/Instagram) to fall back to TCP.
+        # Best combined with disable_quic 1 or all for immediate fallback. Default: 1 (enabled).
+        #option tproxy_udp '1'
+        # Clamp TCP MSS for proxied traffic to reduce segment size through the tunnel.
+        # Helps with fragmentation-related stalls on xHTTP or other VPN transports.
+        # 0 = disabled (default). Typical values: 1200–1400.
+        #option mss_clamp '0'
         # Fail-closed "kill switch". While PostQ's interception is missing
         # (service restart/reload, sing-box crash recovery) traffic bound for
         # proxied destinations is DROPPED instead of leaking straight to the

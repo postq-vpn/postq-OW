@@ -3,10 +3,7 @@
     "description": "Grant UCI and RPC access to LuCI app PostQ VPN",
     "read": {
       "file": {
-        "/etc/init.d/postq": [
-          "exec"
-        ],
-        "/usr/bin/postq": [
+        "/usr/bin/postq-read": [
           "exec"
         ],
         "/proc/stat": [
@@ -31,6 +28,9 @@
     },
     "write": {
       "file": {
+        "/etc/init.d/postq": ["exec"],
+        "/usr/bin/postq-read": ["exec"],
+        "/usr/bin/postq": ["exec"],
         "/usr/libexec/postq-lan-ipv6": ["exec"]
       },
       "uci": [

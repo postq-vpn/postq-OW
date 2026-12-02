@@ -1,15 +1,15 @@
 # RU translations for POSTQ package.
 # Copyright (C) 2026 THE POSTQ'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the POSTQ package.
-# PostqVPN, 2026.
+# Automatically generated, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: POSTQ\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 18:46+0300\n"
-"PO-Revision-Date: 2026-11-29 18:46+0300\n"
-"Last-Translator: PostqVPN\n"
+"POT-Creation-Date: 2026-12-02 19:14+0800\n"
+"PO-Revision-Date: 2026-12-02 19:14+0800\n"
+"Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -89,6 +89,9 @@ msgstr "Найдены дополнительные правила маркир�
 msgid "after boot"
 msgstr "после загрузки"
 
+msgid "All (tunnel + direct)"
+msgstr "Всё (туннель + прямой)"
+
 msgid "All subscriptions updated"
 msgstr "Все подписки обновлены"
 
@@ -103,6 +106,12 @@ msgstr "Другая ссылка для этой подписки"
 
 msgid "Apply"
 msgstr "Применить"
+
+msgid "Apply and restart"
+msgstr "Применить и перезапустить"
+
+msgid "Applying…"
+msgstr "Применяется…"
 
 msgid "Archive creation failed"
 msgstr "Не удалось создать архив"
@@ -130,6 +139,9 @@ msgstr "Назад"
 
 msgid "Block and DNS rules"
 msgstr "Правила блокировки и DNS"
+
+msgid "Block QUIC"
+msgstr "Блокировка QUIC"
 
 msgid "Blocked by a rule"
 msgstr "Заблокировано правилом"
@@ -391,6 +403,9 @@ msgstr "Расширенная диагностика подключения"
 
 msgid "Extended core with all features (~105 MB)"
 msgstr "Расширенное ядро со всеми возможностями (~105 МБ)"
+
+msgid "Failed to apply settings"
+msgstr "Не удалось применить настройки"
 
 msgid "Failed to clear subscription cache"
 msgstr "Не удалось очистить кеш подписок"
@@ -836,8 +851,14 @@ msgstr "Сейчас"
 msgid "now %s"
 msgstr "сейчас %s"
 
+msgid "Off"
+msgstr "Выкл."
+
 msgid "Off — the VPN works more reliably"
 msgstr "Отключён — так VPN работает надёжнее"
+
+msgid "Off: QUIC is not blocked. Tunnel only: reject QUIC going through the tunnel. All: also block direct QUIC (UDP/443) to force TCP fallback."
+msgstr "Выкл.: QUIC не блокируется. Только туннель: отклонять QUIC, идущий через туннель. Всё: также блокировать прямой QUIC (UDP/443) для принудительного переключения на TCP."
 
 msgid "Old settings"
 msgstr "Старые настройки"
@@ -934,6 +955,9 @@ msgstr "Прочитайте перед отправкой: серверы по�
 
 msgid "Reconnect devices to the home network to renew their addresses."
 msgstr "Переподключите устройства к домашней сети, чтобы обновить их адреса."
+
+msgid "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls."
+msgstr "Уменьшает размер сегментов TCP через туннель. 0 = выключено. Попробуйте 1200–1300 при зависаниях видео."
 
 msgid "Refresh all subscriptions"
 msgstr "Обновить все подписки"
@@ -1060,6 +1084,9 @@ msgstr "Серверы ещё одной подписки"
 
 msgid "Services info"
 msgstr "Информация о сервисах"
+
+msgid "Settings applied. Restarting…"
+msgstr "Настройки применены. Перезапуск…"
 
 msgid "Settings of the previous install"
 msgstr "Настройки прошлой установки"
@@ -1211,6 +1238,9 @@ msgstr "Таблица существует"
 msgid "TB"
 msgstr "ТБ"
 
+msgid "TCP MSS clamp"
+msgstr "Ограничение MSS TCP"
+
 msgid "Test latency"
 msgstr "Тестирование задержки"
 
@@ -1343,8 +1373,14 @@ msgstr "Устойчивость транспорта"
 msgid "Troubleshooting"
 msgstr "Устранение неполадок"
 
+msgid "Troubleshooting options"
+msgstr "Параметры отладки"
+
 msgid "TUIC needs a sing-box core built with QUIC"
 msgstr "TUIC требует ядро sing-box, собранное с QUIC"
+
+msgid "Tunnel only"
+msgstr "Только туннель"
 
 msgid "Turn it off if some services do not open through the VPN."
 msgstr "Отключите его, если какие-то сервисы не открываются через VPN."
@@ -1363,6 +1399,12 @@ msgstr "Выключаю…"
 
 msgid "Turning on…"
 msgstr "Включаю…"
+
+msgid "UDP tproxy"
+msgstr "UDP tproxy"
+
+msgid "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking."
+msgstr "Снимите флажок, чтобы отключить UDP tproxy и перевести YouTube / Instagram на TCP. Рекомендуется вместе с блокировкой QUIC."
 
 msgid "unknown"
 msgstr "неизвестно"

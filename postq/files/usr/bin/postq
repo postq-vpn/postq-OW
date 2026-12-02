@@ -2603,9 +2603,11 @@ create_nft_rules() {
     # ONE generator (nft_add_selective_marking_rules, nft.sh) feeds BOTH this
     # prerouting chain and the local-output chain below, so the two marking
     # models cannot drift apart.
-    local nft_global_proxy_section nft_block_doh nft_mark_all
+    local nft_global_proxy_section nft_block_doh nft_mark_all nft_tproxy_udp nft_mss_clamp
     nft_global_proxy_section="$(get_global_proxy_section)"
     config_get_bool nft_block_doh "settings" "block_doh" 0
+    config_get_bool nft_tproxy_udp "settings" "tproxy_udp" 1
+    config_get nft_mss_clamp "settings" "mss_clamp" "0"
     nft_mark_all=0
     if [ -n "$nft_global_proxy_section" ]; then
         nft_mark_all=1
@@ -2624,10 +2626,14 @@ create_nft_rules() {
     nft_add_dns_hijack
 
     nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto tcp tproxy ip to "$SB_TPROXY_INBOUND_ADDRESS:$SB_TPROXY_INBOUND_PORT" counter
-    nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto udp tproxy ip to "$SB_TPROXY_INBOUND_ADDRESS:$SB_TPROXY_INBOUND_PORT" counter
+    if [ "$nft_tproxy_udp" -ne 0 ]; then
+        nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto udp tproxy ip to "$SB_TPROXY_INBOUND_ADDRESS:$SB_TPROXY_INBOUND_PORT" counter
+    fi
     if postq_ipv6_enabled; then
         nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto tcp tproxy ip6 to "[$SB_TPROXY_INBOUND_ADDRESS_V6]:$SB_TPROXY_INBOUND_PORT_V6" counter
-        nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto udp tproxy ip6 to "[$SB_TPROXY_INBOUND_ADDRESS_V6]:$SB_TPROXY_INBOUND_PORT_V6" counter
+        if [ "$nft_tproxy_udp" -ne 0 ]; then
+            nft add rule inet "$NFT_TABLE_NAME" proxy meta mark \& "$NFT_FAKEIP_MARK" == "$NFT_FAKEIP_MARK" meta l4proto udp tproxy ip6 to "[$SB_TPROXY_INBOUND_ADDRESS_V6]:$SB_TPROXY_INBOUND_PORT_V6" counter
+        fi
     fi
 
     # Router-originated (locally generated) traffic uses the SAME marking model
@@ -2659,6 +2665,25 @@ create_nft_rules() {
 
     nft_add_port_rules
     nft_add_quic_block
+
+    # When UDP tproxy is disabled, insert a UDP-return rule at position 0 of
+    # both mangle chains so UDP is never marked and therefore never routed into
+    # the tproxy routing table (which would blackhole unproxied UDP packets).
+    # Disabling UDP tproxy forces QUIC to fall back to TCP; best combined with
+    # disable_quic=1 or disable_quic=all to trigger an immediate fallback.
+    if [ "$nft_tproxy_udp" -eq 0 ]; then
+        log "UDP tproxy disabled: UDP traffic will not be intercepted" "info"
+        nft insert rule inet "$NFT_TABLE_NAME" mangle meta l4proto udp return
+        nft insert rule inet "$NFT_TABLE_NAME" mangle_output meta l4proto udp return
+    fi
+
+    # TCP MSS clamping: modifies the MSS option in TCP SYN packets going through
+    # the tunnel, reducing segment size to avoid fragmentation-related stalls on
+    # VPN transports with a reduced effective MTU (e.g. xHTTP).
+    if [ -n "$nft_mss_clamp" ] && [ "$nft_mss_clamp" != "0" ]; then
+        log "TCP MSS clamp: $nft_mss_clamp bytes for proxied traffic" "info"
+        nft_add_mss_clamp "$nft_mss_clamp"
+    fi
 
     local exclude_ntp
     config_get_bool exclude_ntp "settings" "exclude_ntp" "0"

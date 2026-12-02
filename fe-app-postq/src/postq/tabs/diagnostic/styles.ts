@@ -231,4 +231,47 @@ export const styles = `
     justify-content: space-between;
     gap: 8px;
 }
+
+.pdk_troubleshooting {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+}
+
+.pdk_troubleshooting__row {
+    display: grid;
+    gap: 5px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rd-divider, rgba(33, 32, 35, 0.05));
+}
+
+.pdk_troubleshooting__label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pdk_troubleshooting__label--select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.pdk_troubleshooting__select {
+    width: 7em;
+}
+
+.pdk_troubleshooting__hint {
+    font-size: 0.875em;
+    opacity: 0.75;
+    line-height: 1.4;
+}
+
+.pdk_troubleshooting__actions {
+    margin-top: 2px;
+}
 `;

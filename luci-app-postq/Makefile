@@ -48,6 +48,7 @@ define Package/$(PKG_NAME)/install
 	$(CP) $(PKG_BUILD_DIR)/htdocs/* $(1)$(HTDOCS)/
 	$(INSTALL_DIR) $(1)/
 	$(CP) $(PKG_BUILD_DIR)/root/* $(1)/
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/root/usr/bin/postq-read $(1)/usr/bin/postq-read
 	sed -i -e 's/__COMPILED_VERSION_VARIABLE__/$(PKG_VERSION)/g' $(1)$(HTDOCS)/luci-static/resources/view/postq/main.js || true
 	# No comments and indentation on the router's flash: luci.mk minifies in the
 	# install this package replaces (see minify.sh). Before the cache busting,

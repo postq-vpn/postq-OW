@@ -367,6 +367,8 @@ SB_FAKEIP_INET4_RANGE="198.18.0.0/15"
 SB_FAKEIP_INET6_RANGE="2001:2::/48"
 SB_BOOTSTRAP_SERVER_TAG="bootstrap-dns-server"
 SB_FAKEIP_DNS_RULE_TAG="fakeip-dns-rule-tag"
+SB_FAKEIP_SERVICE_DNS_RULE_TAG="fakeip-service-dns-rule-tag"
+SB_FAKEIP_SUBNET_RESPONSE_TAG="fakeip-subnet-probe"
 # Sections with connection_type 'dns': their own DNS server / rule (per section name)
 SB_SECTION_DNS_SERVER_PREFIX="dns-section-"
 SB_SECTION_DNS_RULE_PREFIX="dns-section-rule-"
@@ -394,6 +396,8 @@ SB_DNS_INBOUND_PORT_V6=5354
 SB_SERVICE_MIXED_INBOUND_TAG="service-mixed-in"
 SB_SERVICE_MIXED_INBOUND_ADDRESS="127.0.0.1"
 SB_SERVICE_MIXED_INBOUND_PORT=4534
+SB_SERVICE_BACKUP_INBOUND_PORT=4535
+SB_SERVICE_BACKUP_INBOUND_TAG="service-backup-in"
 # Outbounds
 SB_DIRECT_OUTBOUND_TAG="direct-out"
 # Subscription grouping (task-044). Default codepoint count for prefix-mode

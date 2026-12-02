@@ -2175,3 +2175,39 @@ msgstr ""
 #: ../luci-app-postq/htdocs/luci-static/resources/view/postq/control.js:546
 msgid "You can add your routing and DNS to the PostQ settings. Nothing else is carried over."
 msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:1
+msgid "Apply and restart"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:2
+msgid "Applying…"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:3
+msgid "Failed to apply settings"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:4
+msgid "Settings applied. Restarting…"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:5
+msgid "TCP MSS clamp"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:6
+msgid "Troubleshooting options"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:7
+msgid "UDP tproxy"
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:8
+msgid "Uncheck to disable UDP tproxy and force YouTube / Instagram to use TCP. Best combined with QUIC blocking."
+msgstr ""
+
+#: src/postq/tabs/diagnostic/partials/renderTroubleshootingToggles.ts:9
+msgid "Reduce TCP segment size through the tunnel. Off = 0. Try 1200–1300 for video stalls."
+msgstr ""

@@ -2606,7 +2606,7 @@ create_nft_rules() {
     local nft_global_proxy_section nft_block_doh nft_mark_all nft_tproxy_udp nft_mss_clamp
     nft_global_proxy_section="$(get_global_proxy_section)"
     config_get_bool nft_block_doh "settings" "block_doh" 0
-    config_get_bool nft_tproxy_udp "settings" "tproxy_udp" 1
+    config_get_bool nft_tproxy_udp "settings" "tproxy_udp" 0
     config_get nft_mss_clamp "settings" "mss_clamp" "0"
     nft_mark_all=0
     if [ -n "$nft_global_proxy_section" ]; then

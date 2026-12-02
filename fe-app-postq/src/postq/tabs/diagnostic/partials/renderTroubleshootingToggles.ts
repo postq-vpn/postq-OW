@@ -17,7 +17,7 @@ const QUIC_MODES = [
 ];
 
 export function renderTroubleshootingToggles() {
-  let tproxyUdp = '1';
+  let tproxyUdp = '0';
   let mssClamp = '0';
   let disableQuic = '0';
   let applying = false;
@@ -175,7 +175,7 @@ export function renderTroubleshootingToggles() {
       const udpVal = uci.get('postq', 'settings', 'tproxy_udp');
       const quicVal = uci.get('postq', 'settings', 'disable_quic');
       const mssVal = uci.get('postq', 'settings', 'mss_clamp');
-      tproxyUdp = typeof udpVal === 'string' ? udpVal : '1';
+      tproxyUdp = typeof udpVal === 'string' ? udpVal : '0';
       disableQuic = typeof quicVal === 'string' ? quicVal : '0';
       mssClamp = typeof mssVal === 'string' ? mssVal : '0';
 

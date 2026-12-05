@@ -76,6 +76,9 @@ define Package/postq/install
 	$(INSTALL_DIR) $(1)/usr/lib/postq
 	$(CP) ./files/usr/lib/* $(1)/usr/lib/postq/
 
+	$(INSTALL_DIR) $(1)/usr/share/postq/subnets
+	$(INSTALL_DATA) ./files/usr/share/postq/subnets/*.lst $(1)/usr/share/postq/subnets/
+
 	sed -i -e 's/__COMPILED_VERSION_VARIABLE__/$(PKG_VERSION)/g' $(1)/usr/lib/postq/constants.sh
 endef
 

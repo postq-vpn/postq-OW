@@ -1427,6 +1427,10 @@ start_main() {
     # sing-box
     sing_box_init_config
 
+    # Telegram's built-in ranges go in before the guard is rebuilt below (so it
+    # covers them) and before list_update, which may never get past its GitHub check.
+    seed_builtin_community_subnets
+
     # block_leaks: rebuild the fail-closed guard only NOW. create_nft_rules
     # leaves the union subnet set EMPTY and config generation (just above) is
     # what fills it, so an earlier rebuild would swap a working guard for one
@@ -2664,18 +2668,28 @@ create_nft_rules() {
     nft_add_selective_marking_rules mangle_output "$nft_mark_all" "$nft_block_doh"
 
     nft_add_port_rules
-    nft_add_quic_block
 
-    # When UDP tproxy is disabled, insert a UDP-return rule at position 0 of
-    # both mangle chains so UDP is never marked and therefore never routed into
-    # the tproxy routing table (which would blackhole unproxied UDP packets).
-    # Disabling UDP tproxy forces QUIC to fall back to TCP; best combined with
-    # disable_quic=1 or disable_quic=all to trigger an immediate fallback.
+    # When UDP tproxy is disabled, UDP is never marked (a return at the top of
+    # both mangle chains), so it never reaches sing-box. UDP to a FakeIP address
+    # (QUIC to a proxied domain) then has nowhere to go: unmarked, it would leave
+    # through the WAN with a fake destination and be lost without an answer, and
+    # the app would wait for its QUIC timeout before falling back to TCP. So it is
+    # refused at once from the LAN (port unreachable), which makes the fallback
+    # immediate. Inserted BEFORE nft_add_quic_block: each insert lands on top, so
+    # the "all" QUIC reject must come last to stay above the UDP return.
     if [ "$nft_tproxy_udp" -eq 0 ]; then
         log "UDP tproxy disabled: UDP traffic will not be intercepted" "info"
         nft insert rule inet "$NFT_TABLE_NAME" mangle meta l4proto udp return
         nft insert rule inet "$NFT_TABLE_NAME" mangle_output meta l4proto udp return
+        nft insert rule inet "$NFT_TABLE_NAME" mangle iifname "@$NFT_INTERFACE_SET_NAME" \
+            ip daddr "$SB_FAKEIP_INET4_RANGE" meta l4proto udp counter reject with icmpx type port-unreachable
+        if postq_ipv6_enabled; then
+            nft insert rule inet "$NFT_TABLE_NAME" mangle iifname "@$NFT_INTERFACE_SET_NAME" \
+                ip6 daddr "$SB_FAKEIP_INET6_RANGE" meta l4proto udp counter reject with icmpx type port-unreachable
+        fi
     fi
+
+    nft_add_quic_block
 
     # TCP MSS clamping: modifies the MSS option in TCP SYN packets going through
     # the tunnel, reducing segment size to avoid fragmentation-related stalls on
@@ -7485,6 +7499,122 @@ import_community_subnet_lists() {
     fi
 }
 
+# The URL of a community service whose routing is by IP (an nft subnet set); empty
+# for the services routed by domain.
+community_subnet_list_url() {
+    case "$1" in
+    "twitter") echo "$SUBNETS_TWITTER" ;;
+    "meta") echo "$SUBNETS_META" ;;
+    "telegram") echo "$SUBNETS_TELERAM" ;;
+    "cloudflare") echo "$SUBNETS_CLOUDFLARE" ;;
+    "hetzner") echo "$SUBNETS_HETZNER" ;;
+    "ovh") echo "$SUBNETS_OVH" ;;
+    "digitalocean") echo "$SUBNETS_DIGITALOCEAN" ;;
+    "cloudfront") echo "$SUBNETS_CLOUDFRONT" ;;
+    "roblox") echo "$SUBNETS_ROBLOX" ;;
+    "discord") echo "$SUBNETS_DISCORD" ;;
+    esac
+}
+
+# The copy of a service's subnet list to use without a download: the saved one
+# (every address ever downloaded plus the shipped ones), else the shipped one.
+# Prints its path.
+community_subnet_local_file() {
+    local service="$1"
+
+    if [ -s "$SUBNETS_SAVED_DIR/$service.lst" ]; then
+        echo "$SUBNETS_SAVED_DIR/$service.lst"
+    elif [ -s "$SUBNETS_BUILTIN_DIR/$service.lst" ]; then
+        echo "$SUBNETS_BUILTIN_DIR/$service.lst"
+    else
+        return 1
+    fi
+}
+
+# Adds a downloaded list to the saved one: the saved list only grows (an address
+# that drops out of the download stays), so a start never has to wait for GitHub.
+# The shipped list is merged in too, so a package update adds its new ranges.
+# Lines that are not IPv4 addresses (a captive portal page) are left out; a
+# download without a single address is refused. Written to flash only when an
+# address was added. On return $1's file holds the merged list.
+save_community_subnet_list() {
+    local service="$1" file="$2" dst tmp
+    local re='^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+(/[0-9]+)?$'
+
+    tr -d ' \t\r' < "$file" | grep -qE "$re" || return 1
+    dst="$SUBNETS_SAVED_DIR/$service.lst"
+    mkdir -p "$SUBNETS_SAVED_DIR" || return 0
+    tmp="$dst.tmp.$$"
+    cat "$file" "$dst" "$SUBNETS_BUILTIN_DIR/$service.lst" 2> /dev/null |
+        tr -d ' \t\r' | grep -E "$re" | sort -u > "$tmp"
+    if [ -f "$dst" ] && [ "$(md5sum < "$tmp")" = "$(md5sum < "$dst")" ]; then
+        rm -f "$tmp"
+    elif mv -f "$tmp" "$dst"; then
+        log "The saved $service subnet list now has $(wc -l < "$dst") ranges" "info"
+    else
+        rm -f "$tmp"
+        return 0
+    fi
+    cp "$dst" "$file"
+    return 0
+}
+
+# Puts a subnet file of a community service into the nft sets.
+# discord is special: it ALSO needs its own dport-restricted mangle rule
+# (@postq_discord_subnets udp dport {...}) that a sing-box route rule cannot
+# express, so its subnets populate BOTH the discord set (for the dport rule) and
+# the general union set (so TCP/other-UDP discord traffic is marked too, without
+# the dport restriction). The dport rule marks traffic into sing-box: not for bypass.
+apply_community_subnet_file() {
+    local service="$1" file="$2"
+
+    if [ "$service" = "discord" ] && [ "${NFT_SUBNET_IS_BYPASS:-0}" -ne 1 ]; then
+        if ! nft list set inet "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME" > /dev/null 2>&1; then
+            nft_create_ipv4_set "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME"
+        fi
+        if ! nft list chain inet "$NFT_TABLE_NAME" mangle 2> /dev/null | \
+            grep -Fq "@$NFT_DISCORD_SET_NAME udp dport { 19000-20000, 50000-65535 }"; then
+            nft add rule inet "$NFT_TABLE_NAME" mangle iifname "@$NFT_INTERFACE_SET_NAME" ip daddr \
+                "@$NFT_DISCORD_SET_NAME" udp dport '{ 19000-20000, 50000-65535 }' meta mark set "$NFT_FAKEIP_MARK" counter
+        fi
+        nft_add_set_elements_from_file_chunked "$file" "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME"
+    fi
+    # task-034: feed the union set (centralized with the sing-box .srs rule_set).
+    populate_postq_subnets_from_file "$file"
+}
+
+# Apps such as Telegram dial hard-coded server IPs without a DNS query, so FakeIP
+# never catches them: only the subnet sets bring them into the tunnel. list_update
+# fills the sets from GitHub, but it gives up before any download when GitHub is
+# unreachable (often blocked by the same provider that blocks Telegram), and the
+# next try is a cron job hours away. So every start puts the saved (or shipped)
+# lists in at once; a later download only adds to them (the sets auto-merge).
+seed_builtin_community_subnets() {
+    foreach_active_section seed_builtin_community_subnets_section "section"
+    return 0
+}
+
+seed_builtin_community_subnets_section() {
+    local section="$1"
+
+    section_is_dns_rule "$section" && return 0
+    nft_select_subnet_target "$section"
+    config_list_foreach "$section" "community_lists" seed_builtin_community_subnet_service
+}
+
+seed_builtin_community_subnet_service() {
+    local service="$1" file
+
+    [ -n "$(community_subnet_list_url "$service")" ] || return 0
+    file="$(community_subnet_local_file "$service")" || return 0
+    log "Subnets of $service from $file, before the lists update" "debug"
+    apply_community_subnet_file "$service" "$file"
+    # a package update may ship ranges the saved list does not have yet
+    if [ "$file" != "$SUBNETS_BUILTIN_DIR/$service.lst" ] && [ -s "$SUBNETS_BUILTIN_DIR/$service.lst" ]; then
+        apply_community_subnet_file "$service" "$SUBNETS_BUILTIN_DIR/$service.lst"
+    fi
+}
+
 import_community_service_subnet_list_handler() {
     local service="$1"
 
@@ -7497,65 +7627,27 @@ import_community_service_subnet_list_handler() {
     # so the prerouting mangle chain marks them into sing-box. Domain-based
     # services (youtube, russia_inside, ...) are carried by the FakeIP range
     # mark rule and need no nft set population here.
-    #
-    # discord is special: it ALSO needs its own dport-restricted mangle rule
-    # (@postq_discord_subnets udp dport {...}) that a sing-box route rule
-    # cannot express, so its subnets populate BOTH the discord set (for the
-    # dport rule) and the general union set (so TCP/other-UDP discord traffic
-    # is marked too, without the dport restriction).
-    local url is_discord
-    is_discord=0
-    case "$service" in
-    "twitter") url=$SUBNETS_TWITTER ;;
-    "meta") url=$SUBNETS_META ;;
-    "telegram") url=$SUBNETS_TELERAM ;;
-    "cloudflare") url=$SUBNETS_CLOUDFLARE ;;
-    "hetzner") url=$SUBNETS_HETZNER ;;
-    "ovh") url=$SUBNETS_OVH ;;
-    "digitalocean") url=$SUBNETS_DIGITALOCEAN ;;
-    "cloudfront") url=$SUBNETS_CLOUDFRONT ;;
-    "roblox") url=$SUBNETS_ROBLOX ;;
-    "discord")
-        url=$SUBNETS_DISCORD
-        # The dport-restricted rule marks traffic into sing-box: not for bypass.
-        [ "${NFT_SUBNET_IS_BYPASS:-0}" -eq 1 ] || is_discord=1
-        if [ "$is_discord" -eq 1 ] && ! nft list set inet "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME" > /dev/null 2>&1; then
-            nft_create_ipv4_set "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME"
-        fi
-        if [ "$is_discord" -eq 1 ] && ! nft list chain inet "$NFT_TABLE_NAME" mangle 2> /dev/null | \
-            grep -Fq "@$NFT_DISCORD_SET_NAME udp dport { 19000-20000, 50000-65535 }"; then
-            nft add rule inet "$NFT_TABLE_NAME" mangle iifname "@$NFT_INTERFACE_SET_NAME" ip daddr \
-                "@$NFT_DISCORD_SET_NAME" udp dport '{ 19000-20000, 50000-65535 }' meta mark set "$NFT_FAKEIP_MARK" counter
-        fi
-        ;;
-    *) return 0 ;;
-    esac
+    local url tmpfile local_file http_proxy_address
+    url="$(community_subnet_list_url "$service")"
+    [ -n "$url" ] || return 0
 
-    local tmpfile http_proxy_address
     tmpfile=$(mktemp)
     http_proxy_address="$(get_service_proxy_address)"
 
-    download_to_file "$url" "$tmpfile" "$http_proxy_address"
-
-    if [ $? -ne 0 ] || [ ! -s "$tmpfile" ]; then
-        if [ "$service" = "telegram" ]; then
-            # the built-in ranges: Telegram keeps working while the list cannot be downloaded
-            log "Download telegram list failed; using the built-in Telegram ranges" "warn"
-            # shellcheck disable=SC2086
-            printf '%s\n' $TELEGRAM_FALLBACK_SUBNETS > "$tmpfile"
-        else
-            log "Download $service list failed" "error"
-            rm -f "$tmpfile"
-            return 1
-        fi
+    if download_to_file "$url" "$tmpfile" "$http_proxy_address" &&
+        save_community_subnet_list "$service" "$tmpfile"; then
+        :
+    elif local_file="$(community_subnet_local_file "$service")"; then
+        # the saved or shipped copy: the service keeps working while the list cannot be downloaded
+        log "Download $service list failed; using the saved copy $local_file" "warn"
+        cp "$local_file" "$tmpfile"
+    else
+        log "Download $service list failed" "error"
+        rm -f "$tmpfile"
+        return 1
     fi
 
-    if [ "$is_discord" -eq 1 ]; then
-        nft_add_set_elements_from_file_chunked "$tmpfile" "$NFT_TABLE_NAME" "$NFT_DISCORD_SET_NAME"
-    fi
-    # task-034: feed the union set (centralized with the sing-box .srs rule_set).
-    populate_postq_subnets_from_file "$tmpfile"
-
+    apply_community_subnet_file "$service" "$tmpfile"
     rm -f "$tmpfile"
 }
 

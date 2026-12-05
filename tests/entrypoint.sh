@@ -625,6 +625,7 @@ config_get() {
         source_network_interfaces) eval "$1=\"selmark0\"" ;;
         connection_type) eval "$1=\"proxy\"" ;;
         fully_routed_ips) eval "$1=\"${SCN_FULLROUTED:-}\"" ;;
+        disable_quic) eval "$1=\"${SCN_QUIC:-0}\"" ;;
     esac
 }
 
@@ -769,6 +770,31 @@ SELEOF
     else
         fail "selective:tproxy_udp=0 — UDP return missing or not before marks" \
             "mangle_line=$udp_ret_m mout_line=$udp_ret_mo first_mangle=$first_mark_m first_mout=$first_mark_mo"
+    fi
+
+    # tproxy_udp=0: UDP to a FakeIP address from the LAN is refused at once (no
+    # silent loss through the WAN), above the UDP return that would let it out.
+    local fk_rej
+    fk_rej="$(echo "$mangle1" | grep -n "ip daddr $SB_FAKEIP_INET4_RANGE.*udp.*reject" | head -1 | cut -d: -f1)"
+    if [ -n "$fk_rej" ] && [ -n "$udp_ret_m" ] && [ "$fk_rej" -lt "$udp_ret_m" ]; then
+        pass "selective:tproxy_udp=0 — UDP to FakeIP is rejected before the UDP return"
+    else
+        fail "selective:tproxy_udp=0 — no FakeIP UDP reject above the UDP return" "reject=$fk_rej return=$udp_ret_m"
+    fi
+
+    # tproxy_udp=0 + disable_quic=all: the QUIC reject must stay ABOVE the UDP
+    # return, or it never fires (1.0.12 inserted the return on top of it).
+    local out_quic mangle_quic q_rej q_ret
+    out_quic="$(SCN_TABLE="selmark_quic_$$" SCN_IPV6=0 SCN_GLOBALPROXY="" SCN_BLOCKDOH=0 SCN_NTP=0 \
+        SCN_QUIC=all SCN_TPROXYUDP=0 SCN_FULLROUTED="" sh "$drv" 2>/dev/null)"
+    nft delete table inet "selmark_quic_$$" 2>/dev/null
+    mangle_quic="$(sel_section "$out_quic" MANGLE)"
+    q_rej="$(echo "$mangle_quic" | grep -n 'udp dport 443 counter.*reject' | head -1 | cut -d: -f1)"
+    q_ret="$(echo "$mangle_quic" | grep -n 'meta l4proto udp return$' | head -1 | cut -d: -f1)"
+    if [ -n "$q_rej" ] && [ -n "$q_ret" ] && [ "$q_rej" -lt "$q_ret" ]; then
+        pass "selective:quic=all+tproxy_udp=0 — QUIC reject precedes the UDP return"
+    else
+        fail "selective:quic=all+tproxy_udp=0 — QUIC reject missing or below the UDP return" "reject=$q_rej return=$q_ret"
     fi
 
     # router-originated OUTPUT marking fix: the returns MUST precede the marks in mangle_output. sing-box's
@@ -10303,6 +10329,7 @@ route_table_rule_mark() { :; }
 create_nft_rules() { :; }
 sing_box_configure_service() { :; }
 sing_box_init_config() { :; }
+seed_builtin_community_subnets() { :; }
 add_cron_job() { :; }
 cron_ensure_running() { :; }
 list_update() { :; }
@@ -15235,6 +15262,7 @@ stop_subscription_startup_retry_worker() { :; }
 route_table_rule_mark() { :; }
 create_nft_rules() { :; }
 sing_box_configure_service() { :; }
+seed_builtin_community_subnets() { :; }
 add_cron_job() { :; }
 cron_ensure_running() { :; }
 # start_main has to (re)build the subscription jobs once the config it just built
@@ -22251,10 +22279,11 @@ test_quic_mode() {
 }
 
 test_telegram_fallback() {
-    header "Telegram ranges when the community list cannot be downloaded"
+    header "Subnet lists of IP-routed services: shipped, saved, only growing"
 
     local lib="${POSTQ_LIB_DIR}"
     local bin="${POSTQ_SRC}/usr/bin/postq"
+    local shipped="${POSTQ_SRC}/usr/share/postq/subnets"
     if [ ! -r "$bin" ]; then
         fail "postq bin not found"
         return
@@ -22262,44 +22291,80 @@ test_telegram_fallback() {
 
     local work="/tmp/postq-tgfallback-$$"
     rm -rf "$work"
-    mkdir -p "$work"
+    mkdir -p "$work/builtin"
 
     local out
     out="$(
         . "$lib/constants.sh"
+        SUBNETS_BUILTIN_DIR="$work/builtin"
+        SUBNETS_SAVED_DIR="$work/saved"
+        printf '149.154.160.0/20\n91.108.4.0/22\n' > "$work/builtin/telegram.lst"
         TG_LOG="$work/log"; : > "$TG_LOG"
         log() { printf '[%s] %s\n' "${2:-info}" "$1" >> "$TG_LOG"; }
-        eval "$(awk '/^import_community_service_subnet_list_handler\(\) \{/{p=1} p{print} p&&/^\}/{exit}' "$bin")"
+        for f in community_subnet_list_url community_subnet_local_file save_community_subnet_list \
+            seed_builtin_community_subnet_service import_community_service_subnet_list_handler; do
+            eval "$(awk -v f="$f" '$0 ~ "^"f"\\(\\) \\{"{p=1} p{print} p&&/^\}/{exit}' "$bin")"
+        done
         get_service_proxy_address() { :; }
-        TG_DOWNLOAD_RC=1
-        download_to_file() { [ "$TG_DOWNLOAD_RC" = 0 ] && printf '10.0.0.0/8\n' > "$2"; return "$TG_DOWNLOAD_RC"; }
-        populate_postq_subnets_from_file() { cp "$1" "$work/populated"; echo "$1" > "$work/populated.path"; }
+        TG_BODY=""
+        download_to_file() { [ -n "$TG_BODY" ] || return 1; printf '%b' "$TG_BODY" > "$2"; }
+        apply_community_subnet_file() { echo "$1:$(sort "$2" | tr '\n' ' ' | sed 's/ $//')" >> "$work/applied"; }
+        applied() { cat "$work/applied" 2> /dev/null | tr '\n' '|'; rm -f "$work/applied"; }
+        saved() { sort "$work/saved/telegram.lst" 2> /dev/null | tr '\n' ' ' | sed 's/ $//'; }
 
-        rm -f "$work/populated"
         import_community_service_subnet_list_handler telegram
-        echo "telegram-fallback-rc=$?"
-        echo "telegram-fallback-ranges=$(tr '\n' ' ' < "$work/populated" | sed 's/ $//')"
-        echo "telegram-fallback-warned=$(grep -c 'built-in Telegram ranges' "$TG_LOG")"
-        echo "telegram-tmp-removed=$([ -e "$(cat "$work/populated.path")" ] && echo no || echo yes)"
+        echo "nodl-rc=$? applied=$(applied) warned=$(grep -c 'using the saved copy' "$TG_LOG")"
 
-        # a list that was downloaded wins
-        TG_DOWNLOAD_RC=0; rm -f "$work/populated"
+        TG_BODY='10.0.0.0/8\n'
         import_community_service_subnet_list_handler telegram
-        echo "telegram-downloaded=$(cat "$work/populated")"
+        echo "dl1 applied=$(applied) saved=$(saved)"
 
-        # another service has no built-in ranges: the failure stays a failure
-        TG_DOWNLOAD_RC=1; rm -f "$work/populated"; : > "$TG_LOG"
-        import_community_service_subnet_list_handler twitter
-        echo "twitter-failure-rc=$? populated=$([ -e "$work/populated" ] && echo yes || echo no) logged=$(grep -c 'Download twitter list failed' "$TG_LOG")"
+        TG_BODY='11.0.0.0/8\r\n'
+        import_community_service_subnet_list_handler telegram
+        echo "dl2 saved=$(saved)"
+
+        : > "$TG_LOG"; ls -i "$work/saved/telegram.lst" | awk '{print $1}' > "$work/inode"
+        import_community_service_subnet_list_handler telegram
+        echo "same rewritten=$([ "$(ls -i "$work/saved/telegram.lst" | awk '{print $1}')" = "$(cat "$work/inode")" ] && echo no || echo yes) logged=$(grep -c 'now has' "$TG_LOG")"
+        applied > /dev/null
+
+        TG_BODY='<html>blocked</html>\n'
+        import_community_service_subnet_list_handler telegram
+        echo "portal applied=$(applied) saved=$(saved)"
+
+        TG_BODY=""
+        import_community_service_subnet_list_handler roblox
+        echo "none-rc=$? applied=$(applied) error=$(grep -c 'Download roblox list failed$' "$TG_LOG")"
+
+        printf '5.28.192.0/18\n' >> "$work/builtin/telegram.lst"
+        seed_builtin_community_subnet_service telegram
+        seed_builtin_community_subnet_service youtube
+        echo "seed applied=$(applied)"
     )"
 
     _tg() { expect_line "$out" "$1" "$2"; }
-    _tg "a failed download of the telegram list is not a failure" "telegram-fallback-rc=0"
-    _tg "the official Telegram ranges are used" "telegram-fallback-ranges=91.105.192.0/23 91.108.4.0/22 91.108.8.0/22 91.108.12.0/22 91.108.16.0/22 91.108.20.0/22 91.108.56.0/22 149.154.160.0/20 185.76.151.0/24"
-    _tg "...and it is said in the log" "telegram-fallback-warned=1"
-    _tg "the temporary file is removed" "telegram-tmp-removed=yes"
-    _tg "a downloaded list is used as it is" "telegram-downloaded=10.0.0.0/8"
-    _tg "another service whose list cannot be downloaded still fails" "twitter-failure-rc=1 populated=no logged=1"
+    _tg "no download and nothing saved: the shipped list is used, a warning, no failure" \
+        "nodl-rc=0 applied=telegram:149.154.160.0/20 91.108.4.0/22| warned=1"
+    _tg "a download is added to the shipped list and saved" \
+        "dl1 applied=telegram:10.0.0.0/8 149.154.160.0/20 91.108.4.0/22| saved=10.0.0.0/8 149.154.160.0/20 91.108.4.0/22"
+    _tg "the saved list only grows (CRLF is cleaned)" \
+        "dl2 saved=10.0.0.0/8 11.0.0.0/8 149.154.160.0/20 91.108.4.0/22"
+    _tg "an unchanged list is not written to flash again" "same rewritten=no logged=0"
+    _tg "a page without addresses is refused and the saved list is used" \
+        "portal applied=telegram:10.0.0.0/8 11.0.0.0/8 149.154.160.0/20 91.108.4.0/22| saved=10.0.0.0/8 11.0.0.0/8 149.154.160.0/20 91.108.4.0/22"
+    _tg "a service with no copy at all still fails" "none-rc=1 applied= error=1"
+    _tg "a start seeds the saved list and the shipped one, domain services are skipped" \
+        "seed applied=telegram:10.0.0.0/8 11.0.0.0/8 149.154.160.0/20 91.108.4.0/22|telegram:149.154.160.0/20 5.28.192.0/18 91.108.4.0/22|"
+
+    local svc missing=""
+    for svc in twitter meta telegram cloudflare hetzner ovh digitalocean cloudfront roblox discord; do
+        grep -qE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' "$shipped/$svc.lst" 2> /dev/null || missing="$missing $svc"
+    done
+    if [ -z "$missing" ]; then
+        pass "every IP-routed service has a shipped list"
+    else
+        fail "every IP-routed service has a shipped list" "missing:$missing"
+    fi
     rm -rf "$work"
 }
 
